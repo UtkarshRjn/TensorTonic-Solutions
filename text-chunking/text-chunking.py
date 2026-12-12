@@ -12,13 +12,13 @@ def text_chunking(tokens: list, chunk_size: int, overlap: int) -> list:
     if chunk_size > len(tokens):
         return [tokens]
 
-    step_size = chunk_size - overlap
-
+    step = chunk_size - overlap
     tokens = np.asarray(tokens)
 
-    windows =  np.lib.stride_tricks.sliding_window_view(tokens, chunk_size)
+    chunks = []
 
-    chunks = windows[::step_size]
+    for i in range(0, len(tokens) - chunk_size + 1, step):
+        chunks.append(tokens[i:i + chunk_size])
 
     return chunks
     
