@@ -47,6 +47,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Simple Neural Network | Implement a class SimpleNet subclassing nn.Module with two linear layers and ReLU between them. | https://www.tensortonic.com/problems/pytorch-build-simple-nn-from-scratch |
 | Custom Dataset Class | Implement a PyTorch Dataset over row records with indexed feature tensors and labels. | https://www.tensortonic.com/problems/pytorch-custom-dataclass |
 | Custom Linear Layer | Implement a custom linear layer that computes the affine transformation without using any built-in linear layer. | https://www.tensortonic.com/problems/pytorch-custom-linear-layer |
+| Custom SGD with Momentum | Implement momentum SGD by subclassing the PyTorch optimizer interface and maintaining per-parameter velocity. | https://www.tensortonic.com/problems/pytorch-custom-optimizer |
 | Debug: Incorrect Delivery Delays | Fix a PyTorch calculation that marks early deliveries as late and mixes up restaurant promises. | https://www.tensortonic.com/problems/pytorch-debug-delivery-delays |
 | Debug: Training Changes When You Split a Batch | Debug a PyTorch training loop whose gradient accumulation changes the weight updates when a batch is split. | https://www.tensortonic.com/problems/pytorch-debug-gradient-accumulation |
 | Debug: Changing Ticket Probabilities | Fix a classifier whose probabilities change when unrelated support tickets join the batch. | https://www.tensortonic.com/problems/pytorch-debug-ticket-probabilities |
