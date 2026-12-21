@@ -22,26 +22,23 @@ class Conv2d(nn.Module):
         W = x.shape[3]
         H_out = H - self.kernel_size + 1
         W_out = W - self.kernel_size + 1
+   
+        out_image = torch.zeros((N, self.out_channels, H_out, W_out))
 
-        out_images = []
-        for n in range(N):
-            image = x[n]       
-            out_image = torch.zeros((self.out_channels, H_out, W_out))
+        for h in range(H_out):
+            for w in range(W_out):
+                image_patch = x[: , :, h : h+self.kernel_size , w : w+self.kernel_size] # (N, in_channel, k, k)
+                image_patch = image_patch.unsqueeze(dim=1)
+                weight_local = self.weight.unsqueeze(dim=0)
 
-            # conv2D (in_channel, H, W) x (out_channel, in_channel, k, k) -> (out_channel, H_out, W_out)
-            for h in range(H_out):
-                for w in range(W_out):
-                    image_patch = image[:, h : h+self.kernel_size , w : w+self.kernel_size]
+                output_patch = image_patch * weight_local # (1, out_channel, in_channel, k, k)
+                output = torch.sum(output_patch, dim=(2,3,4)) # (N, out_channel)
 
-                    output_patch = image_patch * self.weight
-                    output = torch.sum(output_patch, dim=(1,2,3)) # (out_channel)
+                output = output + self.bias
 
-                    output = output + self.bias
-
-                    out_image[:, h, w] = output
+                out_image[:, :, h, w] = output
             
-            out_images.append(out_image)
 
-        return torch.stack(out_images, dim=0)
+        return out_image
 
         
