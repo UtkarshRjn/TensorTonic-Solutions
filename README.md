@@ -51,6 +51,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Custom Dataset Class | Implement a PyTorch Dataset over row records with indexed feature tensors and labels. | https://www.tensortonic.com/problems/pytorch-custom-dataclass |
 | Custom Linear Layer | Implement a custom linear layer that computes the affine transformation without using any built-in linear layer. | https://www.tensortonic.com/problems/pytorch-custom-linear-layer |
 | Custom SGD with Momentum | Implement momentum SGD by subclassing the PyTorch optimizer interface and maintaining per-parameter velocity. | https://www.tensortonic.com/problems/pytorch-custom-optimizer |
+| Debug: Appending a Token Changes the Past | Debug a batched PyTorch attention layer that lets future tokens alter predictions for earlier positions. | https://www.tensortonic.com/problems/pytorch-debug-causal-multi-head-attention |
 | Debug: Incorrect Delivery Delays | Fix a PyTorch calculation that marks early deliveries as late and mixes up restaurant promises. | https://www.tensortonic.com/problems/pytorch-debug-delivery-delays |
 | Debug: Training Changes When You Split a Batch | Debug a PyTorch training loop whose gradient accumulation changes the weight updates when a batch is split. | https://www.tensortonic.com/problems/pytorch-debug-gradient-accumulation |
 | Debug: Loss Falls but the Convolutions Never Learn | Debug a PyTorch residual classifier whose loss falls while its convolution weights stay frozen. | https://www.tensortonic.com/problems/pytorch-debug-residual-block-training |
