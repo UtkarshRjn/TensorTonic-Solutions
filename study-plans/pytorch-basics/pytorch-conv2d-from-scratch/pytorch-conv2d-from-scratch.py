@@ -24,14 +24,14 @@ class Conv2d(nn.Module):
         W_out = W - self.kernel_size + 1
    
         out_image = torch.zeros((N, self.out_channels, H_out, W_out))
+        weight_kernel = self.weight.unsqueeze(0)
 
         for h in range(H_out):
             for w in range(W_out):
                 image_patch = x[: , :, h : h+self.kernel_size , w : w+self.kernel_size] # (N, in_channel, k, k)
                 image_patch = image_patch.unsqueeze(dim=1)
-                weight_local = self.weight.unsqueeze(dim=0)
 
-                output_patch = image_patch * weight_local # (1, out_channel, in_channel, k, k)
+                output_patch = image_patch * weight_kernel # (1, out_channel, in_channel, k, k)
                 output = torch.sum(output_patch, dim=(2,3,4)) # (N, out_channel)
 
                 output = output + self.bias
