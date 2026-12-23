@@ -7,6 +7,8 @@ __global__ void vector_sub(const float* A, const float* B, float* C, int N) {
     if(idx < N){
         C[idx] = A[idx] - B[idx];
     }
+
+    
 }
 
 extern "C" void solve(const float* A, const float* B, float* C, int N) {
